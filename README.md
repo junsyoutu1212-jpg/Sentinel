@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **Tier 1 · Rollback** | `Score < 5` | 물리 위반(이동/플링 등)을 즉시 되돌림 + 점수 누적 + Discord/Output 로그. **내보내지 않음** |
 | **Tier 2 · Kick** | `Score >= KickThreshold (5)` | `player:Kick()` + 로그. **밴하지 않음** |
-| **Tier 3 · Ban** | `Score >= BanThreshold (10)` 또는 킥 반복(`KicksBeforeBan`) 후 재위반 | `Players:BanAsync()` + **즉시** Discord 로그 |
+| **Tier 3 · Ban** | `Score >= BanThreshold (10)` 또는 `KicksBeforeBan`회 킥 후 다시 위반(3점 이상) | `Players:BanAsync()` + **즉시** Discord 로그 |
 
 > **"확실하지 않으면 킥"** — 신뢰도가 낮은 단일 신호(속도 스파이크, 순간 렉 등)만으로는 절대 밴하지 않습니다.
 > 밴은 `BanThreshold`에 도달하거나, 같은 서버 세션에서 이미 여러 번 킥당한 반복 위반자에게만 적용됩니다.
@@ -96,7 +96,7 @@ Studio → **Game Settings → Security → Allow HTTP Requests** 를 켜야 웹
 | `ActionMode` | `"Ban"` | `"Ban"` / `"Kick"` / `"Log"` |
 | `KickThreshold` | `5` | Tier 2 킥 기준 점수 |
 | `BanThreshold` | `10` | Tier 3 밴 기준 점수 |
-| `KicksBeforeBan` | `2` | 같은 서버 세션에서 N회 킥 후 재위반 시 밴 (0 = 사용 안 함) |
+| `KicksBeforeBan` | `2` | 같은 서버 세션에서 N회 킥 후 다시 위반(3점 이상)하면 밴 (0 = 사용 안 함) |
 | `BanDurationDays` | `-1` | -1 = 영구 |
 | `ApplyToStudio` | `false` | **false면 Studio에서 절대 밴하지 않음** (개발자 보호) |
 | `ViolationDecayPerSec` | `0.5` | 초당 점수 감소 |
