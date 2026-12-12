@@ -1,0 +1,14 @@
+{
+  "name": "Sentinel",
+  "globIgnorePaths": ["**/.DS_Store"],
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "Sentinel": {
+        "$path": "src/ServerScriptService/Sentinel"
+      }
+    }
+  }
+}
