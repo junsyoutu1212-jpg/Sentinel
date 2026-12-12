@@ -36,7 +36,7 @@ Config.ActionMode = "Ban"
 
 Config.KickThreshold = 5 -- Tier 2: 이 점수 이상이면 킥
 Config.BanThreshold = 10 -- Tier 3: 이 점수 이상이면 밴
-Config.KicksBeforeBan = 2 -- 같은 세션에서 N회 킥당한 뒤 다시 KickThreshold 도달 시 밴 (0 = 사용 안 함)
+Config.KicksBeforeBan = 2 -- 같은 세션에서 N회 킥당한 뒤 다시 위반(KickThreshold의 60% 이상)하면 밴 (0 = 사용 안 함)
 Config.BanDurationDays = -1 -- -1 = 영구 밴
 Config.ApplyToStudio = false -- Studio에서는 절대 밴하지 않음 (개발자 보호)
 Config.ViolationDecayPerSec = 0.5 -- 점수 자연 감소량 (초당)
